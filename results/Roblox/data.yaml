@@ -1,0 +1,7 @@
+﻿path: D:/GigaDocuments/CS117_Team5_Project/datasets/roblox
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: person
+  1: not person

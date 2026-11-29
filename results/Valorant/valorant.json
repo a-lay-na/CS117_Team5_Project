@@ -1,0 +1,20 @@
+{
+  "dataset": "valorant",
+  "images": 64,
+  "labeled_people": 56,
+  "detected": 23,
+  "missed": 33,
+  "false_detections": 31,
+  "recall": 0.4107,
+  "precision": 0.4259,
+  "false_detections_per_image": 0.484,
+  "settings": {
+    "model": "yolo11n.pt",
+    "conf": 0.25,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}
