@@ -1,0 +1,20 @@
+{
+  "dataset": "roblox",
+  "images": 109,
+  "labeled_people": 197,
+  "detected": 107,
+  "missed": 90,
+  "false_detections": 21,
+  "recall": 0.5431,
+  "precision": 0.8359,
+  "false_detections_per_image": 0.193,
+  "settings": {
+    "model": "yolo11n.pt",
+    "conf": 0.25,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}
