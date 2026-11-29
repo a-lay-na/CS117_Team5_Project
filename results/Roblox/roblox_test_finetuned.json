@@ -1,0 +1,20 @@
+{
+  "dataset": "roblox_test_finetuned",
+  "images": 17,
+  "labeled_people": 29,
+  "detected": 26,
+  "missed": 3,
+  "false_detections": 4,
+  "recall": 0.8966,
+  "precision": 0.8667,
+  "false_detections_per_image": 0.235,
+  "settings": {
+    "model": "runs/detect/train/weights/best.pt",
+    "conf": 0.25,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}
