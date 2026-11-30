@@ -216,3 +216,9 @@ fuzz-models/
 !valorant_runs/
 !valorant_runs/**/
 !valorant_runs/**/*
+
+# CS117 Wuthering Waves project files
+!wuwa_runs/
+!wuwa_runs/**/
+!wuwa_runs/**/*
+!wuwa_runs/**/**/*
