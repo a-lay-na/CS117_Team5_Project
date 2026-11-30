@@ -23,7 +23,7 @@
 ## Presentation Contributions
 
 - **Slides 2–3:** Introduction to the project: Ing Lap-itti
-- **Slides 4–5:** Discrete fine-tuning results: Mark Phouiphiphath
-- **Slides 6–8:** Cumulative fine-tuning results: Alayna Lay
+- **Slides 4–6:** Discrete fine-tuning results: Mark Phouiphiphath
+- **Slides 7–8:** Cumulative fine-tuning results: Alayna Lay
 - **Slides 9-12** Where it fails: All team members spoke about one set of results
 - **Slide 13:** Limitations: Alayna Lay
