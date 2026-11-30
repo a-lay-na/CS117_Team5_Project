@@ -222,3 +222,15 @@ fuzz-models/
 !wuwa_runs/**/
 !wuwa_runs/**/*
 !wuwa_runs/**/**/*
+
+
+# CS117 Roblox project files
+!robloxbrookhaven_runs/
+!robloxbrookhaven_runs/**/
+!robloxbrookhaven_runs/**/*
+
+
+# CS117 All Sets project files
+!all_sets_runs/
+!all_sets_runs/**/
+!all_sets_runs/**/*
