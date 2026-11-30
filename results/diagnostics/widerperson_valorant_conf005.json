@@ -1,0 +1,20 @@
+{
+  "dataset": "widerperson_valorant_conf005",
+  "images": 1000,
+  "labeled_people": 27353,
+  "detected": 1147,
+  "missed": 26206,
+  "false_detections": 2143,
+  "recall": 0.0419,
+  "precision": 0.3486,
+  "false_detections_per_image": 2.143,
+  "settings": {
+    "model": "/Users/alay/Downloads/cs117_proj_repos/ultralytics/valorant_data_split/runs/detect/train/weights/best.pt",
+    "conf": 0.05,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}

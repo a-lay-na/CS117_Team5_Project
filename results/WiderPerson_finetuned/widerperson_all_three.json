@@ -1,0 +1,20 @@
+{
+  "dataset": "widerperson_all_three",
+  "images": 1000,
+  "labeled_people": 27353,
+  "detected": 5244,
+  "missed": 22109,
+  "false_detections": 2760,
+  "recall": 0.1917,
+  "precision": 0.6552,
+  "false_detections_per_image": 2.76,
+  "settings": {
+    "model": "all_sets_runs/runs/detect/train/weights/best.pt",
+    "conf": 0.25,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}

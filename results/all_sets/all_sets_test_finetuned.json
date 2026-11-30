@@ -1,0 +1,20 @@
+{
+  "dataset": "all_sets_test_finetuned",
+  "images": 1000,
+  "labeled_people": 27353,
+  "detected": 5077,
+  "missed": 22276,
+  "false_detections": 2061,
+  "recall": 0.1856,
+  "precision": 0.7113,
+  "false_detections_per_image": 2.061,
+  "settings": {
+    "model": "/Users/alay/Downloads/cs117_proj_repos/ultralytics/all_sets_runs/runs/detect/train/weights/best.pt",
+    "conf": 0.25,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}
