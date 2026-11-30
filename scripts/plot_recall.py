@@ -54,7 +54,7 @@ def finish(fig, ax, labels, handles, output):
     """Apply the shared axis styling and legend, then save the chart."""
     ax.set_xticks(range(len(labels)), labels)
     ax.tick_params(axis="x", length=0)
-    ax.set_ylim(0, 118)
+    ax.set_ylim(0, 128)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("Person recall (%)", color=INK)
     ax.legend(handles=handles, frameon=False, ncol=len(handles), loc="upper left", bbox_to_anchor=(0, 1.12))
