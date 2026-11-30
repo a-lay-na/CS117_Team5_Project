@@ -1,8 +1,8 @@
 
-path: /Users/alay/Downloads/cs117_proj_repos/ultralytics/wuwa_runs/wuwa_dataset
-train: /Users/alay/Downloads/cs117_proj_repos/ultralytics/wuwa_runs/wuwa_dataset/images/train
-val: /Users/alay/Downloads/cs117_proj_repos/ultralytics/wuwa_runs/wuwa_dataset/images/val
-test: /Users/alay/Downloads/cs117_proj_repos/ultralytics/wuwa_runs/wuwa_dataset/images/test
+path: .
+train: images/train
+val: images/val
+test: images/test
 
 names:
   0: person
