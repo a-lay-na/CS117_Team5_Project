@@ -5,6 +5,8 @@
 ### Ing Lap-itti
 - Cleaned and labelled Valorant data
 - Ran baseline test and fine-tuned model on Valorant data
+- Provided the Valorant spectator clip                                     
+- Helped analyze the result graphs                                          
 
 ### Alayna Lay
 - Created repository
@@ -19,6 +21,10 @@
 - Cleaned and labelled Roblox data
 - Ran baseline test on WiderPerson
 - Ran baseline test and fine-tuned model on Roblox data
+- Wrote the evaluation and recall-matching code used for every dataset      
+- Reran the Valorant split and fine-tuning to reproduce its results         
+- Made the result charts and analysis figures                               
+- Reorganized the repository and wrote the README for the code submission   
 
 ## Presentation Contributions
 
