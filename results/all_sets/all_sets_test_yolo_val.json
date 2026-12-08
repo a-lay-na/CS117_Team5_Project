@@ -1,0 +1,16 @@
+{
+  "pretrained": {
+    "model": "yolo11n.pt",
+    "recall": 0.4206,
+    "precision": 0.7512,
+    "mAP50": 0.5308,
+    "mAP50-95": 0.2937
+  },
+  "finetuned": {
+    "model": "results/training/all_sets/runs/detect/train/weights/best.pt",
+    "recall": 0.5888,
+    "precision": 0.804,
+    "mAP50": 0.6592,
+    "mAP50-95": 0.4132
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "wuthering_waves",
+  "images": 94,
+  "labeled_people": 341,
+  "detected": 203,
+  "missed": 138,
+  "false_detections": 55,
+  "recall": 0.5953,
+  "precision": 0.7868,
+  "false_detections_per_image": 0.585,
+  "settings": {
+    "model": "yolo11n.pt",
+    "conf": 0.25,
+    "iou_match": 0.5,
+    "imgsz": 640,
+    "classes": [
+      0
+    ]
+  }
+}

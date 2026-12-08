@@ -1,302 +1,304 @@
-<div align="center">
-  <p>
-    <a href="https://www.ultralytics.com/yolo/yolo27?utm_source=github&utm_medium=social&utm_campaign=yolo27-launch-2026&utm_content=banner" target="_blank">
-      <img width="100%" src="https://raw.githubusercontent.com/ultralytics/assets/main/yolov8/banner-yolov8.png" alt="Ultralytics YOLO banner"></a>
-  </p>
+# CS 117: Project in Computer Vision
 
-[中文](https://docs.ultralytics.com/zh) | [한국어](https://docs.ultralytics.com/ko) | [日本語](https://docs.ultralytics.com/ja) | [Русский](https://docs.ultralytics.com/ru) | [Deutsch](https://docs.ultralytics.com/de) | [Français](https://docs.ultralytics.com/fr) | [Español](https://docs.ultralytics.com/es) | [Português](https://docs.ultralytics.com/pt) | [Italiano](https://docs.ultralytics.com/it) | [Türkçe](https://docs.ultralytics.com/tr) | [Tiếng Việt](https://docs.ultralytics.com/vi) | [العربية](https://docs.ultralytics.com/ar) <br>
+**Team 5**
 
-<div>
-    <a href="https://github.com/ultralytics/ultralytics/actions/workflows/ci.yml"><img src="https://github.com/ultralytics/ultralytics/actions/workflows/ci.yml/badge.svg" alt="Ultralytics CI"></a>
-    <a href="https://clickpy.clickhouse.com/dashboard/ultralytics"><img src="https://static.pepy.tech/badge/ultralytics" alt="Ultralytics Downloads"></a>
-    <a href="https://discord.com/invite/ultralytics"><img alt="Ultralytics Discord" src="https://img.shields.io/discord/1089800235347353640?logo=discord&logoColor=white&label=Discord&color=blue"></a>
-    <a href="https://community.ultralytics.com"><img alt="Ultralytics Forums" src="https://img.shields.io/discourse/users?server=https%3A%2F%2Fcommunity.ultralytics.com&logo=discourse&label=Forums&color=blue"></a>
-    <a href="https://www.reddit.com/r/ultralytics/"><img alt="Ultralytics Reddit" src="https://img.shields.io/reddit/subreddit-subscribers/ultralytics?style=flat&logo=reddit&logoColor=white&label=Reddit&color=blue"></a>
-    <br>
-    <a href="https://console.paperspace.com/github/ultralytics/ultralytics"><img src="https://assets.paperspace.io/img/gradient-badge.svg" alt="Run Ultralytics on Gradient"></a>
-    <a href="https://colab.research.google.com/github/ultralytics/ultralytics/blob/main/examples/tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Ultralytics In Colab"></a>
-    <a href="https://www.kaggle.com/models/ultralytics/yolo26"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open Ultralytics In Kaggle"></a>
-    <a href="https://mybinder.org/v2/gh/ultralytics/ultralytics/HEAD?labpath=examples%2Ftutorial.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Open Ultralytics In Binder"></a>
-</div>
-</div>
-<br>
+**Group members:** Ing Lap-itti, Alayna Lay, Mark Phouiphiphath
 
-<div align="center">
-  <a href="https://trendshift.io/repositories/1556?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-1556" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/1556" alt="ultralytics%2Fultralytics | Trendshift" width="250" height="55"/></a>
-</div>
-<br>
+**Fall 2026 · Instructor: Judy Hoffman**
 
-[Ultralytics](https://www.ultralytics.com) creates cutting-edge, state-of-the-art (SOTA) [YOLO models](https://www.ultralytics.com/yolo) built on years of foundational research in computer vision and AI. Constantly updated for performance and flexibility, our models are **fast**, **accurate**, and **easy to use**. They excel at [object detection](https://docs.ultralytics.com/tasks/detect), [instance segmentation](https://docs.ultralytics.com/tasks/segment), [semantic segmentation](https://docs.ultralytics.com/tasks/semantic), [depth estimation](https://docs.ultralytics.com/tasks/depth), [image classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented object detection](https://docs.ultralytics.com/tasks/obb) tasks, and can [track](https://docs.ultralytics.com/modes/track) detected objects across video frames.
+## Question: Can YOLO find game characters?
 
-Find detailed documentation in the [Ultralytics Docs](https://docs.ultralytics.com). Get support via [GitHub Issues](https://github.com/ultralytics/ultralytics/issues/new/choose). Join discussions on [Discord](https://discord.com/invite/ultralytics), [Reddit](https://www.reddit.com/r/ultralytics/), and the [Ultralytics Community Forums](https://community.ultralytics.com)!
+*Testing YOLO's adaptability in detecting humanoid game characters as people.*
 
-Request an Enterprise License for commercial use at [Ultralytics Licensing](https://www.ultralytics.com/license).
+How does pretrained YOLO11n person recall differ between real people and game characters (Valorant, Roblox,
+Wuthering Waves), and how much does fine-tuning on a few dozen game screenshots raise it?
 
-<a href="https://platform.ultralytics.com/ultralytics/yolo26" target="_blank">
-  <img width="100%" src="https://raw.githubusercontent.com/ultralytics/assets/refs/heads/main/yolo/performance-comparison.png" alt="YOLO26 performance plots">
-</a>
+- **Metric:** recall = labeled people found / all labeled people. A person counts as found when one of YOLO's person
+  boxes overlaps our label with IoU >= 0.5, at confidence 0.25.
+- **Prediction:** game characters would score below real people; a game matching real people with no training would
+  surprise us.
+- **Why it matters:** a detector that finds game characters could power game-development and e-sports spectating tools.
 
-<div align="center">
-  <a href="https://github.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-github.png" width="2%" alt="Ultralytics GitHub"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://www.linkedin.com/company/ultralytics/"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-linkedin.png" width="2%" alt="Ultralytics LinkedIn"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://twitter.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-twitter.png" width="2%" alt="Ultralytics Twitter"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://www.youtube.com/ultralytics?sub_confirmation=1"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-youtube.png" width="2%" alt="Ultralytics YouTube"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://www.tiktok.com/@ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-tiktok.png" width="2%" alt="Ultralytics TikTok"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://ultralytics.com/bilibili"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-bilibili.png" width="2%" alt="Ultralytics BiliBili"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="2%" alt="space">
-  <a href="https://discord.com/invite/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-discord.png" width="2%" alt="Ultralytics Discord"></a>
-</div>
+## Summary
 
-## 📄 Documentation
+We ran the pretrained YOLO11n person detector on screenshots we collected and labeled from three games, and compared
+its recall with real people from the WiderPerson dataset. We then fine-tuned YOLO11n on each game's training
+screenshots and scored both models on the same held-out test screenshots. Pretrained YOLO11n finds **41.8%** of real
+people, and **42.9%** (Valorant), **55.2%** (Roblox) and **36.9%** (Wuthering Waves) of game characters. Fine-tuning
+raised recall on every game, to **50.0%**, **89.7%** and **46.2%**.
 
-See below for quickstart installation and usage examples. For comprehensive guidance on training, validation, prediction, and deployment, refer to our full [Ultralytics Docs](https://docs.ultralytics.com).
+## Code map
 
-<details open>
-<summary>Install</summary>
+```
+CS117_Team5_Project/
+├── README.md               this file
+├── CONTRIBUTIONS.md        who did what
+├── requirements.txt        pinned package versions
+├── src/                    our code (table below)
+├── data/                   every dataset we use (see Data below)
+├── results/                saved outputs behind every reported result
+│   ├── <Dataset>/          recall summaries (.json) and per-person results (_boxes.csv) for each dataset
+│   ├── training/           Ultralytics training runs: arguments, logs, curves and weights
+│   ├── checkpoints/        fine-tuned weights behind our Valorant and Roblox results
+│   ├── factors/            example images for each factor
+│   └── *.png               result charts
+└── third_party/
+    └── ultralytics/        the Ultralytics repository we forked, unchanged
+```
 
-Install the `ultralytics` package, including all [requirements](https://github.com/ultralytics/ultralytics/blob/main/pyproject.toml), in a [**Python>=3.8**](https://www.python.org/) environment with [**PyTorch>=1.8**](https://pytorch.org/get-started/locally/).
+### Code (`src/`)
 
-[![PyPI - Version](https://img.shields.io/pypi/v/ultralytics?logo=pypi&logoColor=white)](https://pypi.org/project/ultralytics/) [![Ultralytics Downloads](https://static.pepy.tech/badge/ultralytics)](https://clickpy.clickhouse.com/dashboard/ultralytics) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/ultralytics?logo=python&logoColor=gold)](https://pypi.org/project/ultralytics/)
+| Stage | File | What it does |
+|---|---|---|
+| Data | `prepare_widerperson.py` | Converts the WiderPerson validation split (parquet) to images and YOLO labels; pedestrians, riders and partly visible people count as people, crowd boxes are dropped |
+| Data | `personal-prepare-widerperson.py` | Same conversion, but reads the official unzipped WiderPerson folder |
+| Data | `count_persons.py` | Counts labeled people in each split of the Wuthering Waves data |
+| Evaluation | `evaluation_recall.py` | Runs a YOLO model on a folder of images, matches its person boxes to our labels (greedy one-to-one, IoU >= 0.5), and saves recall, precision and false detections (`.json`) plus one row per labeled person (`_boxes.csv`) |
+| Evaluation | `val_all_sets.py` | Scores the pretrained and the merged fine-tuned model on the merged test split with Ultralytics `yolo val` |
+| Training | `finetune_valorant.py` | Splits the 64 Valorant screenshots 70/15/15 in contiguous blocks per clip, then fine-tunes YOLO11n; `--no-train` only makes the split |
+| Training | `finetune.py` | Fine-tunes YOLO11n on Roblox, Wuthering Waves, or all three merged, with the settings of our original runs |
+| Figures | `plot_recall.py` | Main result chart (recall before and after fine-tuning) and recall by person size |
+| Figures | `plot_analysis.py` | Precision and false detections, recall by size before and after fine-tuning, and training curves |
+| Figures | `plot_factors.py` | One example test image per factor, with found, missed and false boxes drawn |
+| Figures | `plot_allset_recall.py` | Merged-model chart (`plot_three.py` is an identical copy) |
+| Figures | `plot_widerperson_models.py` | Each fine-tuned model scored on real people |
+| Figures | `draw_boxes.py` | Draws found, missed and false boxes on every Wuthering Waves test image |
+
+### Data
+
+| Dataset | Source | Images | Labeled people | Split (train / val / test) | Folder |
+|---|---|---|---|---|---|
+| WiderPerson (real people) | Public validation split | 1,000 | 27,353 | test only | `data/widerperson/validation/` |
+| Valorant | Our screenshots of 2 streams | 64 | 56 | 44 / 10 / 10 | `data/valorant/` |
+| Roblox (Brookhaven) | Our screenshots of 1 stream | 111 | 197 | 77 / 17 / 17 | `data/roblox/` |
+| Wuthering Waves | Our screenshots of a 2-hour stream | 94 | 341 | 66 / 14 / 14 | `data/wuthering_waves/` |
+| All three merged | The three games combined | 269 | 594 | 188 / 41 / 40 | `data/all_sets/` |
+
+We labeled every game character with a person box in CVAT. Images and labels use the YOLO layout
+(`images/<split>/`, `labels/<split>/`). The Valorant split is made by `src/finetune_valorant.py` in
+`data/valorant/split/`. `data/valorant_data_split/` holds an earlier Valorant split (labels only), and
+`data/valorant/collection/` holds the raw frames we picked the Valorant screenshots from.
+
+## Borrowed code, models, and data
+
+| What | Link | How we used it |
+|---|---|---|
+| Ultralytics (code) | [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics), forked at commit [`3422389`](https://github.com/ultralytics/ultralytics/commit/3422389c662d9c9748692fbdba4d9c63479bbd8a) (v8.4.215) | Our repository started as a fork. The fork is in `third_party/ultralytics/` with its own README and AGPL-3.0 license, and we did not modify any of its files. Our code calls the `ultralytics` pip package (8.4.194, pinned in `requirements.txt`) for prediction, training and `yolo val` |
+| YOLO11n pretrained weights | [yolo11n.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt) | The detector we test, unchanged, and the starting point for every fine-tune. Ultralytics downloads it on first use |
+| WiderPerson dataset | [Official site](http://www.cbsr.ia.ac.cn/users/sfzhang/WiderPerson/); converted from the [finedet/widerperson](https://huggingface.co/datasets/finedet/widerperson) mirror | Real-person baseline: the 1,000 validation images (27,353 people) in `data/widerperson/validation/` |
+| Valorant streams | [video 1](https://www.youtube.com/watch?v=dWa49uIzd_U), [video 2](https://www.youtube.com/watch?v=GMFLB3pEgZs) | Source of our Valorant screenshots (frames taken at set intervals) |
+| Roblox Brookhaven stream | [video](https://www.youtube.com/watch?v=NvGUWTH2U5Q) | Source of our Roblox screenshots |
+| Wuthering Waves stream | [video](https://www.youtube.com/watch?v=cRJ-oEymuNI) | Source of our Wuthering Waves screenshots |
+| CVAT | [cvat.ai](https://www.cvat.ai) | Tool we used to draw every person box in our game screenshots |
+
+**AI tools.** Claude (Anthropic's Claude Code) wrote most of our code:
+
+- `src/evaluation_recall.py`: Mark wrote the `match()` function (greedy one-to-one IoU matching). Claude wrote the
+  rest of the file.
+- Claude wrote all of `src/prepare_widerperson.py`, `src/finetune_valorant.py`, `src/finetune.py`,
+  `src/val_all_sets.py`, `src/plot_recall.py`, `src/plot_analysis.py`, `src/plot_factors.py` and
+  `src/plot_widerperson_models.py`.
+
+## Setup and experiments
+
+### Setup
+
+Tested with Python 3.13 on Windows 11, CPU only. Every dataset, label and fine-tuned weight file is in the repo, so
+nothing needs to be downloaded except `yolo11n.pt`, which Ultralytics fetches on first use. Run every command from
+the repo root.
 
 ```bash
-pip install ultralytics
+git clone https://github.com/alllayna/CS117_Team5_Project.git
+cd CS117_Team5_Project
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python src/finetune_valorant.py --no-train      # makes the Valorant train/val/test split in data/valorant/split/
 ```
 
-For alternative installation methods, including [Conda](https://anaconda.org/conda-forge/ultralytics), [Docker](https://hub.docker.com/r/ultralytics/ultralytics), and building from source via Git, please consult the [Quickstart Guide](https://docs.ultralytics.com/quickstart).
+Every evaluation uses the same settings: confidence 0.25, image size 640, person class only, IoU >= 0.5 to count a
+labeled person as found. Scoring a game's test split takes seconds; scoring all of WiderPerson takes a few minutes on
+a CPU.
 
-[![Conda Version](https://img.shields.io/conda/vn/conda-forge/ultralytics?logo=condaforge)](https://anaconda.org/conda-forge/ultralytics) [![Docker Image Version](https://img.shields.io/docker/v/ultralytics/ultralytics?sort=semver&logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics) [![Ultralytics Docker Pulls](https://img.shields.io/docker/pulls/ultralytics/ultralytics?logo=docker)](https://hub.docker.com/r/ultralytics/ultralytics)
+<details>
+<summary>Optional: rebuild <code>data/widerperson/validation/</code> from the original download</summary>
 
-</details>
-
-<details open>
-<summary>Usage</summary>
-
-### CLI
-
-You can use Ultralytics YOLO directly from the Command Line Interface (CLI) with the `yolo` command:
+On Windows PowerShell, type `curl.exe`, not `curl`.
 
 ```bash
-# Predict using a pretrained YOLO model (e.g., YOLO26n) on an image
-yolo predict model=yolo26n.pt source='https://ultralytics.com/images/bus.jpg'
+curl -L --create-dirs -o data/widerperson/raw/validation.parquet https://huggingface.co/datasets/finedet/widerperson/resolve/main/data/validation-00000-of-00001.parquet
+python src/prepare_widerperson.py --parquet data/widerperson/raw/validation.parquet --out data/widerperson/validation
+```
+</details>
+
+### Experiment 1: Real-person baseline (WiderPerson)
+
+```bash
+python src/evaluation_recall.py --name widerperson_validation --images data/widerperson/validation/images --labels data/widerperson/validation/labels --out results/WiderPerson
 ```
 
-The `yolo` command supports various tasks and modes, accepting additional arguments like `imgsz=640`. Explore the YOLO [CLI Docs](https://docs.ultralytics.com/usage/cli) for more examples.
+### Experiment 2: Pretrained and fine-tuned recall on each game's test split
 
-### Python
+```bash
+python src/evaluation_recall.py --name valorant_test_pretrained --images data/valorant/split/images/test --labels data/valorant/split/labels/test --out results/Valorant
+python src/evaluation_recall.py --name valorant_test_finetuned --images data/valorant/split/images/test --labels data/valorant/split/labels/test --model results/checkpoints/valorant_finetuned.pt --out results/Valorant
 
-Ultralytics YOLO can also be integrated directly into your Python projects. It accepts the same [configuration arguments](https://docs.ultralytics.com/usage/cfg) as the CLI:
+python src/evaluation_recall.py --name roblox_test_pretrained --images data/roblox/images/test --labels data/roblox/labels/test --out results/Roblox
+python src/evaluation_recall.py --name roblox_test_finetuned --images data/roblox/images/test --labels data/roblox/labels/test --model results/checkpoints/roblox_finetuned.pt --out results/Roblox
 
-```python
-from ultralytics import YOLO
+python src/evaluation_recall.py --name wuwa_test_pretrained --images data/wuthering_waves/images/test --labels data/wuthering_waves/labels/test --out results/Wuthering_Waves
+python src/evaluation_recall.py --name wuwa_test_finetuned --images data/wuthering_waves/images/test --labels data/wuthering_waves/labels/test --model results/training/wuthering_waves/mlruns/1/5d1c0c2a6f30416e9136eba9fde79ae0/artifacts/weights/best.pt --out results/Wuthering_Waves
 
-# Load a pretrained YOLO26n model
-model = YOLO("yolo26n.pt")
-
-# Train the model on the COCO8 dataset for 100 epochs
-train_results = model.train(
-    data="coco8.yaml",  # Path to dataset configuration file
-    epochs=100,  # Number of training epochs
-    imgsz=640,  # Image size for training
-    device="cpu",  # Device to run on (e.g., 'cpu', 0, [0,1,2,3])
-)
-
-# Evaluate the model's performance on the validation set
-metrics = model.val()
-
-# Perform object detection on an image
-results = model("path/to/image.jpg")  # Predict on an image
-results[0].show()  # Display results
-
-# Export the model to ONNX format for deployment
-path = model.export(format="onnx")  # Returns the path to the exported model
+python src/plot_recall.py
+python src/plot_analysis.py
+python src/plot_factors.py
 ```
 
-Discover more examples in the YOLO [Python Docs](https://docs.ultralytics.com/usage/python).
+`plot_recall.py` reads `results/recall_numbers.csv`, whose rows are copied from the test JSON files above.
 
-</details>
+### Experiment 3: Fine-tuning (optional: the weights it makes are already saved)
 
-## ✨ Models
+Experiment 2 uses saved weights, so it reproduces our numbers exactly. To retrain (YOLO11n, 50 epochs, image size 640,
+batch 16, seed 0), run the commands below. Each takes about 5 to 10 minutes on a CPU (the merged set takes longer);
+add `--epochs 3` for a quick check. A retrained model can score a little differently from our saved one, since training
+is not bit-for-bit repeatable across machines.
 
-> **[YOLO27 — Coming Soon](https://docs.ultralytics.com/models/yolo27/):** Preview the upcoming family, currently undergoing final R&D. Models are not yet available, and no launch date is set.
+```bash
+python src/finetune_valorant.py           # -> data/valorant/split/runs/finetune/weights/best.pt
+python src/finetune.py roblox             # -> results/training/roblox/rerun/weights/best.pt
+python src/finetune.py wuthering_waves    # -> results/training/wuthering_waves/rerun/weights/best.pt
+python src/finetune.py all_sets           # -> results/training/all_sets/rerun/weights/best.pt
+```
 
-Ultralytics supports a wide range of YOLO models, from early versions like [YOLOv3](https://docs.ultralytics.com/models/yolov3) to the latest [YOLO26](https://docs.ultralytics.com/models/yolo26). The tables below showcase YOLO26 models pretrained on [COCO](https://docs.ultralytics.com/datasets/detect/coco) for [Detection](https://docs.ultralytics.com/tasks/detect), [Segmentation](https://docs.ultralytics.com/tasks/segment), and [Pose Estimation](https://docs.ultralytics.com/tasks/pose). [Semantic Segmentation](https://docs.ultralytics.com/tasks/semantic) models are pretrained on [Cityscapes](https://docs.ultralytics.com/datasets/semantic/cityscapes), [Depth Estimation](https://docs.ultralytics.com/tasks/depth) models are pretrained on a broad multi-dataset mix and evaluated on [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html), [Classification](https://docs.ultralytics.com/tasks/classify) models are pretrained on [ImageNet](https://docs.ultralytics.com/datasets/classify/imagenet), and [OBB](https://docs.ultralytics.com/tasks/obb) models are pretrained on [DOTAv1](https://docs.ultralytics.com/datasets/obb/dota-v2#dota-v10). [Tracking](https://docs.ultralytics.com/modes/track) mode is compatible with Detection, Segmentation, Pose, and OBB models. The listed [pretrained models](https://docs.ultralytics.com/models) download automatically from the latest Ultralytics [release](https://github.com/ultralytics/assets/releases) on first use.
+To score a retrained model, pass its `best.pt` as `--model` in Experiment 2. Our Roblox checkpoint was trained on a
+local copy of the split with 75 training images; the repo's split has 2 more training images and the same 17 test
+images.
 
-<a href="https://docs.ultralytics.com/tasks" target="_blank">
-    <img width="100%" src="https://cdn.ul.run/i/c99d914c3958d0755b5a3d7204b6f24a.avif" alt="Ultralytics YOLO supported tasks">
-</a>
-<br>
-<br>
+### Experiment 4: One model fine-tuned on all three games merged
 
-<details open><summary>Detection (COCO)</summary>
+```bash
+python src/val_all_sets.py
+python src/plot_allset_recall.py
+```
 
-Explore the [Detection Docs](https://docs.ultralytics.com/tasks/detect) for usage examples. These models are trained on the [COCO dataset](https://cocodataset.org/), featuring 80 object classes.
+### Experiment 5: Fine-tuned models on real people
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | mAP<sup>val</sup><sub>50-95</sub><br>(e2e) | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------------ | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | 40.1                                       | 38.9 ± 0.7                           | 1.7 ± 0.0                                 | 2.4                      | 5.5                     |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 47.8                                       | 87.2 ± 0.9                           | 2.5 ± 0.0                                 | 9.5                      | 20.9                    |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 52.5                                       | 220.0 ± 1.4                          | 4.7 ± 0.1                                 | 20.4                     | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 54.4                                       | 286.2 ± 2.0                          | 6.2 ± 0.2                                 | 24.8                     | 86.8                    |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | 57.5                              | 56.9                                       | 525.8 ± 4.0                          | 11.8 ± 0.2                                | 55.7                     | 194.4                   |
+```bash
+python src/evaluation_recall.py --name widerperson_roblox --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model results/training/roblox/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
+python src/evaluation_recall.py --name widerperson_wuthering_waves --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model results/training/wuthering_waves/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
+python src/evaluation_recall.py --name widerperson_all_three --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model results/training/all_sets/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
+python src/evaluation_recall.py --name widerperson_valorant --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model data/valorant_data_split/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
+python src/plot_widerperson_models.py
+```
 
-- **mAP<sup>val</sup>** values refer to single-model single-scale performance on the [COCO val2017](https://cocodataset.org/) dataset. See [YOLO Performance Metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) for details. <br>Reproduce with `yolo val detect data=coco.yaml device=0`. Add `nms=False` to reproduce the e2e column.
-- **Speed** metrics are averaged over COCO val images using an [Amazon EC2 P4d](https://aws.amazon.com/ec2/instance-types/p4/) instance. CPU speeds measured with [ONNX](https://onnx.ai/) export. GPU speeds measured with [TensorRT](https://developer.nvidia.com/tensorrt) export. <br>Reproduce with `yolo val detect data=coco.yaml batch=1 device=0|cpu nms=False`
+The saved results (and our slides) were scored on Alayna's Mac. Rerunning these commands from a fresh clone on
+Windows gives close but not identical numbers: Roblox 4.8% (saved 4.6%), Wuthering Waves 16.6% (saved 16.2%), and the
+merged model 19.2% (5,241 vs 5,244 people). The conclusion is the same: every fine-tuned model finds far fewer real
+people than the pretrained model. The Valorant line needs `data/valorant_data_split/runs/detect/train/weights/best.pt`,
+which is not in the repo yet.
 
-</details>
+## Results
 
-<details><summary>Segmentation (COCO)</summary>
+### Main result: fine-tuning raised recall on every game
 
-Refer to the [Segmentation Docs](https://docs.ultralytics.com/tasks/segment) for usage examples. These models are trained on [COCO-Seg](https://docs.ultralytics.com/datasets/segment/coco), including 80 classes.
+| Dataset | Test images | Labeled people | Pretrained recall | Fine-tuned recall | Change |
+|---|---:|---:|---:|---:|---:|
+| WiderPerson (real people) | 1,000 | 27,353 | **41.8%** (11,425) | not fine-tuned | |
+| Valorant | 10 | 14 | 42.9% (6) | **50.0%** (7) | +7.1 points |
+| Roblox | 17 | 29 | 55.2% (16) | **89.7%** (26) | +34.5 points |
+| Wuthering Waves | 14 | 65 | 36.9% (24) | **46.2%** (30) | +9.3 points |
+| All three merged, one model* | 40 | 107 | 42.1% | **58.9%** | +16.8 points |
 
-| Model                                                                          | size<br><sup>(pixels)</sup> | mAP<sup>box</sup><sub>50-95</sub><br>(e2e) | mAP<sup>mask</sup><sub>50-95</sub><br>(e2e) | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------ | ------------------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-seg) | 640                         | 39.6                                       | 33.9                                        | 53.3 ± 0.5                           | 2.1 ± 0.0                                 | 2.7                      | 9.3                     |
-| [YOLO26s-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-seg) | 640                         | 47.3                                       | 40.0                                        | 118.4 ± 0.9                          | 3.3 ± 0.0                                 | 10.4                     | 34.5                    |
-| [YOLO26m-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-seg) | 640                         | 52.5                                       | 44.1                                        | 328.2 ± 2.4                          | 6.7 ± 0.1                                 | 23.6                     | 121.7                   |
-| [YOLO26l-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-seg) | 640                         | 54.4                                       | 45.5                                        | 387.0 ± 3.7                          | 8.0 ± 0.1                                 | 28.0                     | 140.1                   |
-| [YOLO26x-seg](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-seg) | 640                         | 56.5                                       | 47.0                                        | 787.0 ± 6.8                          | 16.4 ± 0.1                                | 62.8                     | 314.0                   |
+\* Recall from Ultralytics `yolo val` (`src/val_all_sets.py`); every other row uses our `src/evaluation_recall.py`.
 
-- **mAP<sup>val</sup>** values are for single-model single-scale on the [COCO val2017](https://cocodataset.org/) dataset. See [YOLO Performance Metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) for details. <br>Reproduce with `yolo val segment data=coco.yaml device=0 nms=False`
-- **Speed** metrics are averaged over COCO val images using an [Amazon EC2 P4d](https://aws.amazon.com/ec2/instance-types/p4/) instance. CPU speeds measured with [ONNX](https://onnx.ai/) export. GPU speeds measured with [TensorRT](https://developer.nvidia.com/tensorrt) export. <br>Reproduce with `yolo val segment data=coco.yaml batch=1 device=0|cpu nms=False`
+![Recall before and after fine-tuning](results/recall_results.png)
 
-</details>
+Before fine-tuning, game characters were not uniformly harder than real people. Valorant scored about the same as
+real people, Roblox scored higher, and only Wuthering Waves scored lower, as we predicted. Fine-tuning on 44 to 77
+training screenshots per game raised recall on every game. Roblox gained the most (+34.5 points), likely because its
+blocky avatars all look alike, so a few dozen examples cover them well. The test sets are small (14 to 65 people), so one character moves
+Valorant's recall by 7 points.
 
-<details><summary>Semantic Segmentation (Cityscapes)</summary>
+### Factors that decide whether YOLO finds a character
 
-See the [Semantic Segmentation Docs](https://docs.ultralytics.com/tasks/semantic) for usage examples. These models are trained on [Cityscapes](https://docs.ultralytics.com/datasets/semantic/cityscapes), including 19 classes.
+Green = found, red = missed, orange = false detection (a box on something we did not label as a character).
 
-| Model                                                                          | size<br><sup>(pixels)</sup> | mIoU<sup>val</sup> | Speed<br><sup>RTX3090 PyTorch<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | ------------------ | ------------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-sem) | 1024 &times; 2048           | 78.3               | 4.4 ± 0.0                                   | 1.6                      | 23.8                    |
-| [YOLO26s-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-sem) | 1024 &times; 2048           | 80.8               | 8.4 ± 0.0                                   | 6.5                      | 91.0                    |
-| [YOLO26m-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-sem) | 1024 &times; 2048           | 82.0               | 19.9 ± 0.1                                  | 14.3                     | 305.5                   |
-| [YOLO26l-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-sem) | 1024 &times; 2048           | 82.9               | 26.5 ± 0.1                                  | 17.8                     | 388.2                   |
-| [YOLO26x-sem](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-sem) | 1024 &times; 2048           | 83.6               | 48.9 ± 0.2                                  | 40.1                     | 866.9                   |
+| Factor | Example | What happens |
+|---|---|---|
+| **Size: small characters** | ![Small Valorant characters missed](results/factors/size_small_missed.jpg) | Pretrained YOLO misses both far-away Valorant agents (about 10% of the image height). |
+| **Size: after fine-tuning** | ![Small characters found after fine-tuning](results/factors/size_small_found_after_finetuning.jpg) | The fine-tuned model finds both of the same small agents. |
+| **Size: large characters** | ![Large character found](results/factors/size_large_found.jpg) | A close, large agent is found even without fine-tuning. |
+| **Crowds of tiny characters** | ![Crowd of tiny characters](results/factors/size_crowd_of_tiny_characters.jpg) | In a Wuthering Waves crowd, pretrained YOLO finds 3 of 17 characters; most are under 10% of the image height. |
+| **Occlusion and crowding** | ![Occluded character missed](results/factors/occlusion_crowding.jpg) | Even after fine-tuning, a Roblox character standing right next to a found one is missed. |
+| **Visibility: cut off by the frame** | ![Character cut off by the frame](results/factors/visibility_cut_off_by_frame.jpg) | Only an arm and shoulder show, so the character is missed; a second, smaller box on a found character counts as a false detection. |
+| **Pose and camera angle** | ![Back view missed](results/factors/pose_and_camera_angle.jpg) | A Wuthering Waves character seen from behind, filling the frame, is missed even after fine-tuning. Our training screenshots show mostly standing, front-facing characters. |
+| **False detections** | ![False detection on a teammate outline](results/factors/false_detection_teammate_outline.jpg) | YOLO boxes a teammate's outline shown through a wall, an on-screen marker we did not label. |
 
-- **mIoU<sup>val</sup>** values are for single-model single-scale on the [Cityscapes](https://www.cityscapes-dataset.com/) validation set. <br>Reproduce with `yolo semantic val data=cityscapes.yaml device=0 imgsz=2048`
-- **Speed** metrics are averaged over Cityscapes validation images using an RTX3090 instance. <br>Reproduce with `yolo semantic val data=cityscapes.yaml batch=1 device=0|cpu imgsz=2048`
+### Size matters most, and fine-tuning helps at every size
 
-</details>
+![Recall by size before and after fine-tuning](results/recall_by_size_finetuning.png)
 
-<details><summary>Depth Estimation (NYU Depth V2)</summary>
+Pooling the three games' test sets (108 characters), recall rises steeply with character size. Pretrained YOLO finds
+only 1 of 26 small characters (under 10% of the image height), but 34 of 51 large ones. Fine-tuning raised recall in
+every size bin (small 4% -> 15%, medium 35% -> 52%, large 67% -> 84%), yet small characters remain the main failure.
 
-See the [Depth Estimation Docs](https://docs.ultralytics.com/tasks/depth) for usage examples. These models are pretrained on a broad multi-dataset mix and evaluated on the [NYU Depth V2](https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html) Eigen test split, predicting per-pixel depth in meters.
+### Fine-tuning found more characters without adding false boxes
 
-| Model                                                                              | size<br><sup>(pixels)</sup> | δ<sup>NYU</sup><sub>1</sub> | abs_rel<sup>NYU</sup> | rmse<sup>NYU</sup> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------------------- | --------------------------- | --------------------------- | --------------------- | ------------------ | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-depth) | 768                         | 0.882                       | 0.109                 | 0.414              | 272.0 ± 27.2                         | 2.7 ± 0.1                                 | 6.3                      | 46.9                    |
-| [YOLO26s-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-depth) | 768                         | 0.896                       | 0.104                 | 0.399              | 393.7 ± 13.1                         | 3.8 ± 0.0                                 | 13.2                     | 68.0                    |
-| [YOLO26m-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-depth) | 768                         | 0.921                       | 0.089                 | 0.364              | 621.5 ± 49.7                         | 6.0 ± 0.1                                 | 23.3                     | 130.4                   |
-| [YOLO26l-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-depth) | 768                         | 0.930                       | 0.083                 | 0.351              | 821.9 ± 50.7                         | 7.7 ± 0.1                                 | 27.7                     | 157.0                   |
-| [YOLO26x-depth](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-depth) | 768                         | 0.933                       | 0.080                 | 0.344              | 1240.9 ± 73.3                        | 13.6 ± 0.2                                | 57.0                     | 301.7                   |
+![Precision and false detections before and after fine-tuning](results/precision_false_detections.png)
 
-- **δ<sup>NYU</sup><sub>1</sub>** is the percentage of pixels where the predicted depth is within a factor of 1.25 of the ground truth, on the NYU Depth V2 Eigen test split (654 images) with multi-scale + horizontal-flip TTA and log-least-squares alignment.
-- Single-scale accuracy without TTA is reproducible with `yolo depth val model=yolo26n-depth.pt data=nyu-depth.yaml imgsz=768 device=0` (substitute `model=` for each size), which uses median (scale-only) alignment and scores lower: δ<sub>1</sub> 0.783 (n), 0.793 (s), 0.840 (m), 0.853 (l), 0.860 (x).
-- **abs_rel** is the mean absolute relative error between predicted and ground-truth depth values.
-- **rmse** is the root mean squared error in meters.
-- **Speed** is inference-only latency (pre/post-processing excluded) at `imgsz=768`, `batch=1`, reported as mean ± std over timed runs after warmup. **CPU ONNX** is ONNX Runtime fp32 on a 32-core Intel Xeon (Skylake); **T4 TensorRT10** is TensorRT fp16 on a Tesla T4.
-- **params** and **FLOPs** are measured at 768×768, the training resolution of the released weights.
+| Game | Precision before -> after | False detections per image before -> after |
+|---|---|---|
+| Valorant | 66.7% -> 87.5% | 0.30 -> 0.10 |
+| Roblox | 84.2% -> 86.7% | 0.18 -> 0.24 |
+| Wuthering Waves | 55.8% -> 62.5% | 1.36 -> 1.29 |
 
-</details>
+Precision went up on every game, so the higher recall is not from boxing everything. Wuthering Waves keeps the most
+false detections (about 1.3 per image), often on humanoid monsters that we did not label as characters.
 
-<details><summary>Classification (ImageNet)</summary>
+### Training
 
-Consult the [Classification Docs](https://docs.ultralytics.com/tasks/classify) for usage examples. These models are trained on [ImageNet](https://docs.ultralytics.com/datasets/classify/imagenet), covering 1000 classes.
+![Validation recall during fine-tuning](results/training_curves.png)
 
-| Model                                                                          | size<br><sup>(pixels)</sup> | acc<br><sup>top1</sup> | acc<br><sup>top5</sup> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B) at 224</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | ---------------------- | ---------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ------------------------------ |
-| [YOLO26n-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-cls) | 224                         | 71.4                   | 90.1                   | 5.0 ± 0.3                            | 1.1 ± 0.0                                 | 2.8                      | 0.4                            |
-| [YOLO26s-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-cls) | 224                         | 76.0                   | 92.9                   | 7.9 ± 0.2                            | 1.3 ± 0.0                                 | 6.7                      | 1.5                            |
-| [YOLO26m-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-cls) | 224                         | 78.1                   | 94.2                   | 17.2 ± 0.4                           | 2.0 ± 0.0                                 | 11.6                     | 4.8                            |
-| [YOLO26l-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-cls) | 224                         | 79.0                   | 94.6                   | 23.2 ± 0.3                           | 2.8 ± 0.0                                 | 14.1                     | 6.0                            |
-| [YOLO26x-cls](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-cls) | 224                         | 79.9                   | 95.0                   | 41.4 ± 0.9                           | 3.8 ± 0.0                                 | 29.6                     | 13.5                           |
+Validation recall is noisy in the first 20 epochs, then levels off. Roblox ends highest (89%) and Wuthering Waves
+lowest (68%). The Valorant curve jumps in large steps because its validation split has only 9 characters.
 
-- **acc** values represent model accuracy on the [ImageNet](https://www.image-net.org/) dataset validation set. <br>Reproduce with `yolo val classify data=path/to/ImageNet device=0`
-- **Speed** metrics are averaged over ImageNet val images using an [Amazon EC2 P4d](https://aws.amazon.com/ec2/instance-types/p4/) instance. CPU speeds measured with [ONNX](https://onnx.ai/) export. GPU speeds measured with [TensorRT](https://developer.nvidia.com/tensorrt) export. <br>Reproduce with `yolo val classify data=path/to/ImageNet batch=1 device=0|cpu`
+### Experimental result: one model for all three games
 
-</details>
+![Merged model before and after fine-tuning](results/all_three_recall.png)
 
-<details><summary>Pose (COCO)</summary>
+One model fine-tuned on all three games merged raised recall on the merged test set from 42.1% to 58.9% (107
+characters), so a single shared model also helps.
 
-See the [Pose Estimation Docs](https://docs.ultralytics.com/tasks/pose) for usage examples. These models are trained on [COCO-Pose](https://docs.ultralytics.com/datasets/pose/coco), focusing on the 'person' class.
+### Fine-tuned models forget real people
 
-| Model                                                                            | size<br><sup>(pixels)</sup> | mAP<sup>pose</sup><sub>50-95</sub><br>(e2e) | mAP<sup>pose</sup><sub>50</sub><br>(e2e) | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| -------------------------------------------------------------------------------- | --------------------------- | ------------------------------------------- | ---------------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-pose) | 640                         | 57.2                                        | 83.3                                     | 40.3 ± 0.5                           | 1.8 ± 0.0                                 | 2.9                      | 7.6                     |
-| [YOLO26s-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-pose) | 640                         | 63.0                                        | 86.6                                     | 85.3 ± 0.9                           | 2.7 ± 0.0                                 | 10.4                     | 24.1                    |
-| [YOLO26m-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-pose) | 640                         | 68.8                                        | 89.6                                     | 218.0 ± 1.5                          | 5.0 ± 0.1                                 | 21.5                     | 73.3                    |
-| [YOLO26l-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-pose) | 640                         | 70.4                                        | 90.5                                     | 275.4 ± 2.4                          | 6.5 ± 0.1                                 | 25.9                     | 91.7                    |
-| [YOLO26x-pose](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-pose) | 640                         | 71.6                                        | 91.6                                     | 565.4 ± 3.0                          | 12.2 ± 0.2                                | 57.6                     | 202.3                   |
+![Fine-tuned models on real people](results/recall_widerperson_models.png)
 
-- **mAP<sup>val</sup>** values are for single-model single-scale on the [COCO Keypoints val2017](https://docs.ultralytics.com/datasets/pose/coco) dataset. See [YOLO Performance Metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) for details. <br>Reproduce with `yolo val pose data=coco-pose.yaml device=0 nms=False`
-- **Speed** metrics are averaged over COCO val images using an [Amazon EC2 P4d](https://aws.amazon.com/ec2/instance-types/p4/) instance. CPU speeds measured with [ONNX](https://onnx.ai/) export. GPU speeds measured with [TensorRT](https://developer.nvidia.com/tensorrt) export. <br>Reproduce with `yolo val pose data=coco-pose.yaml batch=1 device=0|cpu nms=False`
+Scored on the 1,000 WiderPerson images, every fine-tuned model finds far fewer real people than the pretrained
+model's 41.8%: Valorant 1.2%, Roblox 4.6%, Wuthering Waves 16.2%, and the merged model 19.2%. Fine-tuning on a few
+dozen game screenshots trades away the original real-person ability.
 
-</details>
+### Where each result comes from
 
-<details><summary>Oriented Bounding Boxes (DOTAv1)</summary>
+| Result | Produced by | Saved output |
+|---|---|---|
+| Real-person baseline 41.8% | Experiment 1 | `results/WiderPerson/widerperson_validation.json`, `..._boxes.csv` |
+| Valorant 42.9% -> 50.0% | Experiment 2 | `results/Valorant/valorant_test_pretrained.json`, `results/Valorant/valorant_test_finetuned.json` |
+| Roblox 55.2% -> 89.7% | Experiment 2 | `results/Roblox/roblox_test_pretrained.json`, `results/Roblox/roblox_test_finetuned.json` |
+| Wuthering Waves 36.9% -> 46.2% | Experiment 2 | `results/Wuthering_Waves/wuwa_test_pretrained.json`, `results/Wuthering_Waves/wuwa_test_finetuned.json` |
+| Main result chart | Experiment 2, `src/plot_recall.py` | `results/recall_results.png`, `results/recall_numbers.csv` |
+| Factor examples | Experiment 2, `src/plot_factors.py` | `results/factors/*.jpg` |
+| Recall by size, precision and false detections, training curves | Experiment 2, `src/plot_analysis.py` | `results/recall_by_size_finetuning.png`, `results/precision_false_detections.png`, `results/training_curves.png` |
+| Training logs | Experiment 3 | `results/Valorant/finetune_training_log.csv`, `results/Roblox/finetune_training_log.csv`, `results/training/wuthering_waves/mlruns/1/5d1c0c2a6f30416e9136eba9fde79ae0/artifacts/results.csv`, `results/training/all_sets/runs/detect/train/results.csv` |
+| Merged model 42.1% -> 58.9% | Experiment 4 | `results/all_sets/all_sets_test_yolo_val.json`, `results/all_three_recall.png` |
+| Fine-tuned models on real people | Experiment 5 | `results/WiderPerson_finetuned/*.json`, `results/recall_widerperson_models.png` |
+| Wuthering Waves failure images (slides) | `src/draw_boxes.py` | `results/Wuthering_Waves/misses_finetune/` |
 
-Check the [OBB Docs](https://docs.ultralytics.com/tasks/obb) for usage examples. These models are trained on [DOTAv1](https://docs.ultralytics.com/datasets/obb/dota-v2#dota-v10), including 15 classes.
+**Valorant in the slides.** Our presented slides show Valorant at 33.9% -> 77.8%. The 33.9% was the `yolo val` recall
+on all 64 screenshots (curves in `results/Valorant/yolo_val_all_images/`), and the 77.8% (7 of 9) came from fine-tuned
+weights that were never pushed to the repo, so we could not reproduce it. We redid the Valorant split and fine-tune
+with `src/finetune_valorant.py`; the numbers above (42.9% -> 50.0%) come from that rerun.
 
-| Model                                                                          | size<br><sup>(pixels)</sup> | mAP<sup>test</sup><sub>50-95</sub><br>(e2e) | mAP<sup>test</sup><sub>50</sub><br>(e2e) | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------- | ---------------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n-obb) | 1024                        | 52.4                                        | 78.9                                     | 97.7 ± 0.9                           | 2.8 ± 0.0                                 | 2.4                      | 14.8                    |
-| [YOLO26s-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s-obb) | 1024                        | 54.8                                        | 80.9                                     | 218.0 ± 1.4                          | 4.9 ± 0.1                                 | 9.8                      | 56.7                    |
-| [YOLO26m-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m-obb) | 1024                        | 55.3                                        | 81.0                                     | 579.2 ± 3.8                          | 10.2 ± 0.3                                | 21.2                     | 184.9                   |
-| [YOLO26l-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l-obb) | 1024                        | 56.2                                        | 81.6                                     | 735.6 ± 3.1                          | 13.0 ± 0.2                                | 25.6                     | 232.4                   |
-| [YOLO26x-obb](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x-obb) | 1024                        | 56.7                                        | 81.7                                     | 1485.7 ± 11.5                        | 30.5 ± 0.9                                | 57.6                     | 520.1                   |
-
-- **mAP<sup>test</sup>** values are for single-model multiscale performance on the [DOTAv1 test set](https://captain-whu.github.io/DOTA/dataset.html). <br>Reproduce by `yolo val obb data=DOTAv1.yaml device=0 split=test nms=False save_json=True` and submit merged results to the [DOTA evaluation server](https://captain-whu.github.io/DOTA/evaluation.html).
-- **Speed** metrics are averaged over [DOTAv1 val images](https://docs.ultralytics.com/datasets/obb/dota-v2#dota-v10) using an [Amazon EC2 P4d](https://aws.amazon.com/ec2/instance-types/p4/) instance. CPU speeds measured with [ONNX](https://onnx.ai/) export. GPU speeds measured with [TensorRT](https://developer.nvidia.com/tensorrt) export. <br>Reproduce by `yolo val obb data=DOTAv1.yaml batch=1 device=0|cpu nms=False`
-
-</details>
-
-## 🧩 Integrations
-
-Our key integrations with leading AI platforms extend the functionality of Ultralytics' offerings, enhancing tasks like dataset labeling, training, visualization, and model management. Discover how Ultralytics, in collaboration with partners like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases), [Comet ML](https://docs.ultralytics.com/integrations/comet), [Roboflow](https://docs.ultralytics.com/integrations/roboflow), and [Intel OpenVINO](https://docs.ultralytics.com/integrations/openvino), can optimize your AI workflow. Explore more at [Ultralytics Integrations](https://docs.ultralytics.com/integrations).
-
-<a href="https://platform.ultralytics.com" target="_blank">
-    <img width="100%" src="https://github.com/ultralytics/assets/raw/main/yolov8/banner-integrations.png" alt="Ultralytics active learning integrations">
-</a>
-
-## 🤝 Contribute
-
-We thrive on community collaboration! Ultralytics YOLO wouldn't be the SOTA framework it is without contributions from developers like you. Please see our [Contributing Guide](https://docs.ultralytics.com/help/contributing) to get started. We also welcome your feedback—share your experience by completing our [Survey](https://www.ultralytics.com/survey?utm_source=github&utm_medium=social&utm_campaign=Survey). A huge **Thank You** 🙏 to everyone who contributes!
-
-<!-- SVG image from https://opencollective.com/ultralytics/contributors.svg?width=1280 -->
-
-[![Ultralytics open-source contributors](https://raw.githubusercontent.com/ultralytics/assets/main/im/image-contributors.png)](https://github.com/ultralytics/ultralytics/graphs/contributors)
-
-We look forward to your contributions to help make the Ultralytics ecosystem even better!
-
-## 📜 License
-
-Ultralytics offers two licensing options to suit different needs:
-
-- **AGPL-3.0 License**: This [OSI-approved](https://opensource.org/license/agpl-3.0) open-source license is perfect for students, researchers, and enthusiasts. It encourages open collaboration and knowledge sharing. See the [LICENSE](https://github.com/ultralytics/ultralytics/blob/main/LICENSE) file for full details.
-- **Ultralytics Enterprise License**: For development and production use, this license enables seamless integration of Ultralytics software and AI models into business products and services, including internal tools, automated workflows, and production deployments, bypassing the open-source requirements of AGPL-3.0. To get started, please contact us via [Ultralytics Licensing](https://www.ultralytics.com/license).
-
-## 📞 Contact
-
-For bug reports and feature requests related to Ultralytics software, please visit [GitHub Issues](https://github.com/ultralytics/ultralytics/issues). For questions, discussions, and community support, join our active communities on [Discord](https://discord.com/invite/ultralytics), [Reddit](https://www.reddit.com/r/ultralytics/), and the [Ultralytics Community Forums](https://community.ultralytics.com). We're here to help with all things Ultralytics!
-
-<br>
-<div align="center">
-  <a href="https://github.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-github.png" width="3%" alt="Ultralytics GitHub"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://www.linkedin.com/company/ultralytics/"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-linkedin.png" width="3%" alt="Ultralytics LinkedIn"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://twitter.com/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-twitter.png" width="3%" alt="Ultralytics Twitter"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://www.youtube.com/ultralytics?sub_confirmation=1"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-youtube.png" width="3%" alt="Ultralytics YouTube"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://www.tiktok.com/@ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-tiktok.png" width="3%" alt="Ultralytics TikTok"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://ultralytics.com/bilibili"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-bilibili.png" width="3%" alt="Ultralytics BiliBili"></a>
-  <img src="https://github.com/ultralytics/assets/raw/main/social/logo-transparent.png" width="3%" alt="space">
-  <a href="https://discord.com/invite/ultralytics"><img src="https://github.com/ultralytics/assets/raw/main/social/logo-social-discord.png" width="3%" alt="Ultralytics Discord"></a>
-</div>
+**Other saved outputs.** `results/*/valorant.json`, `roblox.json` and `wuthering_waves.json` score the pretrained
+model on all labeled screenshots of each game, and `results/recall_by_size.png` splits that recall by person size and
+compares it with real people. `results/diagnostics/` and `results/mymodel_widerperson/` hold extra WiderPerson checks
+of the Valorant and merged models.

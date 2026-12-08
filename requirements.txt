@@ -1,0 +1,11 @@
+# CS117 Team 5: pinned versions we ran with (Python 3.13.3, Windows 11, CPU only)
+ultralytics==8.4.194
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.4
+matplotlib==3.11.2
+pillow==13.0.0
+pyarrow==26.0.1
+opencv-python==5.0.0.93
+PyYAML==6.0.3
+imageio-ffmpeg==0.8.2
