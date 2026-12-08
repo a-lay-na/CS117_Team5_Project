@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=q-SLtIFFvyM">
+    <img src="https://img.youtube.com/vi/q-SLtIFFvyM/maxresdefault.jpg" alt="Watch our project video on YouTube" width="720">
+  </a>
+  <br>
+  <a href="https://www.youtube.com/watch?v=q-SLtIFFvyM"><b>▶ Watch our project video on YouTube</b></a>
+</p>
+
 # CS 117: Project in Computer Vision
 
 **Team 5**
@@ -91,13 +99,15 @@ We labeled every game character with a person box in CVAT. Images and labels use
 | Wuthering Waves stream | [video](https://www.youtube.com/watch?v=cRJ-oEymuNI) | Source of our Wuthering Waves screenshots |
 | CVAT | [cvat.ai](https://www.cvat.ai) | Tool we used to draw every person box in our game screenshots |
 
-**AI tools.** Claude (Anthropic's Claude Code) wrote most of our code:
+**AI tools.** We used Claude Code, Gemini and ChatGPT to help write many of the functions in `src/`.
 
-- `src/evaluation_recall.py`: Mark wrote the `match()` function (greedy one-to-one IoU matching). Claude wrote the
-  rest of the file.
-- Claude wrote all of `src/prepare_widerperson.py`, `src/finetune_valorant.py`, `src/finetune.py`,
-  `src/val_all_sets.py`, `src/plot_recall.py`, `src/plot_analysis.py`, `src/plot_factors.py` and
-  `src/plot_widerperson_models.py`.
+- `src/evaluation_recall.py`: Mark wrote the `match()` function (greedy one-to-one IoU matching); the rest of the file
+  was written with Claude Code.
+- `src/val_all_sets.py` and `src/plot_widerperson_models.py`: Alayna ran the merged-model test and the WiderPerson
+  tests of the fine-tuned models, and made the original chart. These two scripts, written with Claude Code, rerun her
+  commands and redraw her chart.
+- `src/prepare_widerperson.py`, `src/finetune_valorant.py`, `src/finetune.py`, `src/plot_recall.py`,
+  `src/plot_analysis.py` and `src/plot_factors.py` were written mostly with Claude Code.
 
 ## Setup and experiments
 
@@ -293,12 +303,27 @@ dozen game screenshots trades away the original real-person ability.
 | Fine-tuned models on real people | Experiment 5 | `results/WiderPerson_finetuned/*.json`, `results/recall_widerperson_models.png` |
 | Wuthering Waves failure images (slides) | `src/draw_boxes.py` | `results/Wuthering_Waves/misses_finetune/` |
 
-**Valorant in the slides.** Our presented slides show Valorant at 33.9% -> 77.8%. The 33.9% was the `yolo val` recall
-on all 64 screenshots (curves in `results/Valorant/yolo_val_all_images/`), and the 77.8% (7 of 9) came from fine-tuned
-weights that were never pushed to the repo, so we could not reproduce it. We redid the Valorant split and fine-tune
-with `src/finetune_valorant.py`; the numbers above (42.9% -> 50.0%) come from that rerun.
+*Our presented slides show Valorant at 33.9% -> 77.8%; that 77.8% came from weights never pushed to the repo, so we
+redid the Valorant fine-tune with `src/finetune_valorant.py`, and the numbers above come from that rerun.*
 
-**Other saved outputs.** `results/*/valorant.json`, `roblox.json` and `wuthering_waves.json` score the pretrained
-model on all labeled screenshots of each game, and `results/recall_by_size.png` splits that recall by person size and
-compares it with real people. `results/diagnostics/` and `results/mymodel_widerperson/` hold extra WiderPerson checks
-of the Valorant and merged models.
+## Conclusion
+
+**Can YOLO find game characters? Partly, and fine-tuning helps a lot.** A detector trained only on real people already
+finds game characters about as well as it finds real people: 42.9% on Valorant and 55.2% on Roblox against 41.8% on
+WiderPerson. Only Wuthering Waves, with its fantasy outfits, weapons and monsters, scored lower (36.9%), as we
+predicted. Character size matters more than which game a character comes from: pretrained YOLO finds 67% of large
+characters but only 4% of small ones. Fine-tuning on a few dozen labeled screenshots per game raised recall on every
+game (Roblox reached 89.7%) while also raising precision. The cost is that each fine-tuned model largely stops finding
+real people, so a game-specific detector should stay separate from a general one, or be trained on both kinds of data.
+
+**What this means for e-sports spectating.** A broadcast tool could run a fine-tuned detector on every player's screen:
+when it spots enemies on someone's screen, a fight is likely, so the spectator feed can cut to that player. The same
+detections could mark highlight moments automatically and track players across a match. Our results show what such a
+tool would need first: competitive shooters like Valorant are full of small, far-away characters, which are exactly
+where YOLO fails most, so it needs more training data of small characters and per-game fine-tuning. The same applies to
+game development, where a detector could check that characters stay visible to players or test scenes automatically.
+
+**Limitations and next steps.** Our test sets are small (14 to 65 characters per game), so one character moves
+Valorant's recall by 7 points, and we split the screenshots by time rather than at random. Next, we would collect more
+and more varied screenshots, fine-tune on game characters and real people together so the model keeps both, and try a
+larger YOLO model on live broadcast footage.
