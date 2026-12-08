@@ -180,9 +180,7 @@ python src/finetune.py wuthering_waves    # -> results/training/wuthering_waves/
 python src/finetune.py all_sets           # -> results/training/all_sets/rerun/weights/best.pt
 ```
 
-To score a retrained model, pass its `best.pt` as `--model` in Experiment 2. Our Roblox checkpoint was trained on a
-local copy of the split with 75 training images; the repo's split has 2 more training images and the same 17 test
-images.
+To score a retrained model, pass its `best.pt` as `--model` in Experiment 2.
 
 ### Experiment 4: One model fine-tuned on all three games merged
 
@@ -223,9 +221,8 @@ people than the pretrained model.
 
 Before fine-tuning, game characters were not uniformly harder than real people. Valorant scored about the same as
 real people, Roblox scored higher, and only Wuthering Waves scored lower, as we predicted. Fine-tuning on 44 to 77
-training screenshots per game raised recall on every game. Roblox gained the most (+34.5 points), likely because its
-blocky avatars all look alike, so a few dozen examples cover them well. The test sets are small (14 to 65 people), so one character moves
-Valorant's recall by 7 points.
+training screenshots per game raised recall on every game. Roblox gained the most (+34.5 points). The test sets are small
+(14 to 65 people), so one character moves Valorant's recall by 7 points.
 
 ### Factors that decide whether YOLO finds a character
 
@@ -239,7 +236,7 @@ Green = found, red = missed, orange = false detection (a box on something we did
 | **Crowds of tiny characters** | ![Crowd of tiny characters](results/factors/size_crowd_of_tiny_characters.jpg) | In a Wuthering Waves crowd, pretrained YOLO finds 3 of 17 characters; most are under 10% of the image height. |
 | **Occlusion and crowding** | ![Occluded character missed](results/factors/occlusion_crowding.jpg) | Even after fine-tuning, a Roblox character standing right next to a found one is missed. |
 | **Visibility: cut off by the frame** | ![Character cut off by the frame](results/factors/visibility_cut_off_by_frame.jpg) | Only an arm and shoulder show, so the character is missed; a second, smaller box on a found character counts as a false detection. |
-| **Pose and camera angle** | ![Back view missed](results/factors/pose_and_camera_angle.jpg) | A Wuthering Waves character seen from behind, filling the frame, is missed even after fine-tuning. Our training screenshots show mostly standing, front-facing characters. |
+| **Pose and camera angle** | ![Back view missed](results/factors/pose_and_camera_angle.jpg) | A Wuthering Waves character seen from behind, filling the frame, is missed even after fine-tuning. Our training screenshots show mostly standing characters without occlusion. |
 | **False detections** | ![False detection on a teammate outline](results/factors/false_detection_teammate_outline.jpg) | YOLO boxes a teammate's outline shown through a wall, an on-screen marker we did not label. |
 
 ### Size matters most, and fine-tuning helps at every size
@@ -308,8 +305,8 @@ redid the Valorant fine-tune with `src/finetune_valorant.py`, and the numbers ab
 
 **Can YOLO find game characters? Partly, and fine-tuning helps a lot.** A detector trained only on real people already
 finds game characters about as well as it finds real people: 42.9% on Valorant and 55.2% on Roblox against 41.8% on
-WiderPerson. Only Wuthering Waves, with its fantasy outfits, weapons and monsters, scored lower (36.9%), as we
-predicted. Character size matters more than which game a character comes from: pretrained YOLO finds 67% of large
+WiderPerson. Only Wuthering Waves scored lower (36.9%), as we predicted. Character
+size had a larger effect than the game itself: pretrained YOLO finds 67% of large
 characters but only 4% of small ones. Fine-tuning on a few dozen labeled screenshots per game raised recall on every
 game (Roblox reached 89.7%) while also raising precision. The cost is that each fine-tuned model largely stops finding
 real people, so a game-specific detector should stay separate from a general one, or be trained on both kinds of data.
