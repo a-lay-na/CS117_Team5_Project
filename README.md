@@ -197,15 +197,13 @@ python src/plot_allset_recall.py
 python src/evaluation_recall.py --name widerperson_roblox --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model results/training/roblox/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
 python src/evaluation_recall.py --name widerperson_wuthering_waves --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model results/training/wuthering_waves/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
 python src/evaluation_recall.py --name widerperson_all_three --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model results/training/all_sets/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
-python src/evaluation_recall.py --name widerperson_valorant --images data/widerperson/validation/images --labels data/widerperson/validation/labels --model data/valorant_data_split/runs/detect/train/weights/best.pt --out results/WiderPerson_finetuned
 python src/plot_widerperson_models.py
 ```
 
 The saved results (and our slides) were scored on Alayna's Mac. Rerunning these commands from a fresh clone on
 Windows gives close but not identical numbers: Roblox 4.8% (saved 4.6%), Wuthering Waves 16.6% (saved 16.2%), and the
 merged model 19.2% (5,241 vs 5,244 people). The conclusion is the same: every fine-tuned model finds far fewer real
-people than the pretrained model. The Valorant line needs `data/valorant_data_split/runs/detect/train/weights/best.pt`,
-which is not in the repo yet.
+people than the pretrained model.
 
 ## Results
 
