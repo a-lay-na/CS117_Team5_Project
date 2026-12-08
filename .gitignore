@@ -23,21 +23,6 @@ data/esports_clip/
 yolo11n.pt
 *.cache
 
-# Project videos and the scripts and assets that render them (submitted separately, not part of the code submission)
-*.mp4
-src/animate_detections.py
-src/make_videos.py
-data/video_assets/
-results/video_script.md
-results/slide_figures/
-
-# Course handouts and slide drafts kept in the project folder
-/*.pdf
-/*.pptx
-/checkin.md
-/presentation_text.md
-/response.md
-/response_wuwa.md
 
 # Retraining runs from src/finetune.py (the original runs next to them are tracked)
 results/training/*/rerun/
